@@ -4,16 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Models\Genre;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class GenreController extends Controller
 {
-    public function index() {
-        $genres = Genre::all();
+    public function index()
+    {
+        return Genre::all();
+    }
 
-        return response()->json([
-            "success" => true,
-             "message" => "Get all resources",
-            "data" => $genres
-        ], 200);
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:100'
+        ]);
+
+        $genre = Genre::create($request->all());
+        return response()->json($genre, 201);
     }
 }
